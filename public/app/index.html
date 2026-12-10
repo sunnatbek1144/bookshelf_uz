@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bookshelf UZ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+
+<body>
+  <header>
+    <div class="top">
+      <div class="brand">📚 BOOKSHELF <span>UZ</span></div>
+      <div id="coins" class="coins"></div>
+    </div>
+    <input id="q" placeholder="🔎 Kitob nomi yoki muallif…">
+    <div id="cats" class="cats"></div>
+  </header>
+  <main id="view"></main>
+  <nav class="tabbar">
+    <button data-t="market" class="on">📚<span>Bozor</span></button>
+    <button data-t="contest">🏆<span>Konkurs</span></button>
+    <button data-t="profile">👤<span>Profil</span></button>
+  </nav>
+  <div id="modal" class="modal hidden">
+    <div class="sheet" id="sheet"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+
+</html>

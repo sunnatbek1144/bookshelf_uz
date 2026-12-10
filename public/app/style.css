@@ -1,0 +1,279 @@
+:root {
+	--navy: #14307a;
+	--gold: #e0a030;
+	--bg: #f6f3ec;
+	--card: #fff;
+	--text: #1d2433;
+	--mut: #6b7385;
+	--line: #e8e3d8;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #0f1426;
+		--card: #171e36;
+		--text: #eef0f7;
+		--mut: #98a0b8;
+		--line: #262e4d;
+	}
+}
+* {
+	box-sizing: border-box;
+	-webkit-tap-highlight-color: transparent;
+}
+body {
+	margin: 0;
+	font-family:
+		system-ui,
+		-apple-system,
+		'Segoe UI',
+		Roboto,
+		sans-serif;
+	background: var(--bg);
+	color: var(--text);
+	padding-bottom: 84px;
+}
+.hidden {
+	display: none !important;
+}
+header {
+	position: sticky;
+	top: 0;
+	z-index: 5;
+	background: var(--bg);
+	padding: 12px 14px 8px;
+	padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+.top {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 8px;
+}
+.brand {
+	font-weight: 800;
+	color: var(--navy);
+	letter-spacing: 0.5px;
+}
+.brand span {
+	color: var(--gold);
+}
+@media (prefers-color-scheme: dark) {
+	.brand {
+		color: #fff;
+	}
+}
+.coins {
+	background: var(--gold);
+	color: #222;
+	font-weight: 700;
+	padding: 4px 12px;
+	border-radius: 99px;
+	font-size: 13px;
+}
+input {
+	width: 100%;
+	padding: 12px 14px;
+	border-radius: 14px;
+	border: 1px solid var(--line);
+	background: var(--card);
+	color: var(--text);
+	font: inherit;
+}
+.cats {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	padding: 10px 0 2px;
+	scrollbar-width: none;
+}
+.chip {
+	flex: none;
+	padding: 7px 14px;
+	border-radius: 99px;
+	background: var(--card);
+	border: 1px solid var(--line);
+	color: var(--text);
+	font: inherit;
+	font-size: 14px;
+}
+.chip.on {
+	background: var(--navy);
+	color: #fff;
+	border-color: var(--navy);
+}
+main {
+	padding: 6px 14px;
+	display: grid;
+	gap: 12px;
+}
+@media (min-width: 560px) {
+	main {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+.item {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	overflow: hidden;
+	display: flex;
+	gap: 12px;
+	padding: 10px;
+	animation: up 0.3s both;
+}
+@keyframes up {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+.item img {
+	width: 88px;
+	height: 116px;
+	object-fit: cover;
+	border-radius: 12px;
+	background: var(--line);
+	flex: none;
+}
+.item h4 {
+	margin: 0 0 4px;
+	font-size: 15px;
+}
+.meta {
+	color: var(--mut);
+	font-size: 13px;
+}
+.price {
+	font-weight: 800;
+	color: var(--navy);
+	margin-top: 6px;
+}
+@media (prefers-color-scheme: dark) {
+	.price {
+		color: var(--gold);
+	}
+}
+.badge {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 99px;
+	font-size: 12px;
+	font-weight: 700;
+}
+.badge.ok {
+	background: #d9f4e4;
+	color: #146c3b;
+}
+.badge.sold {
+	background: #fde0e0;
+	color: #a32727;
+}
+.sold-item {
+	opacity: 0.6;
+}
+.empty {
+	grid-column: 1/-1;
+	text-align: center;
+	color: var(--mut);
+	padding: 40px 10px;
+}
+.box {
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 18px;
+	padding: 16px;
+	grid-column: 1/-1;
+}
+.bar {
+	height: 12px;
+	background: var(--line);
+	border-radius: 99px;
+	overflow: hidden;
+	margin: 10px 0;
+}
+.bar i {
+	display: block;
+	height: 100%;
+	background: linear-gradient(90deg, var(--gold), #f3c969);
+	border-radius: 99px;
+	transition: width 0.6s;
+}
+.btn {
+	display: block;
+	width: 100%;
+	border: 0;
+	border-radius: 14px;
+	padding: 13px;
+	font: inherit;
+	font-weight: 700;
+	background: var(--navy);
+	color: #fff;
+	margin-top: 10px;
+	text-align: center;
+	text-decoration: none;
+}
+.btn.gold {
+	background: var(--gold);
+	color: #222;
+}
+.tabbar {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	display: flex;
+	background: var(--card);
+	border-top: 1px solid var(--line);
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.tabbar button {
+	flex: 1;
+	border: 0;
+	background: none;
+	color: var(--mut);
+	padding: 9px 0 7px;
+	font-size: 22px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+}
+.tabbar button span {
+	font-size: 11px;
+}
+.tabbar .on {
+	color: var(--navy);
+	font-weight: 700;
+}
+@media (prefers-color-scheme: dark) {
+	.tabbar .on {
+		color: var(--gold);
+	}
+}
+.modal {
+	position: fixed;
+	inset: 0;
+	background: #0008;
+	z-index: 10;
+	display: flex;
+	align-items: flex-end;
+}
+.sheet {
+	background: var(--bg);
+	width: 100%;
+	max-height: 88vh;
+	overflow: auto;
+	border-radius: 24px 24px 0 0;
+	padding: 16px;
+	animation: up 0.25s both;
+}
+.gal {
+	display: flex;
+	gap: 8px;
+	overflow-x: auto;
+	margin-bottom: 12px;
+}
+.gal img {
+	height: 230px;
+	border-radius: 14px;
+}

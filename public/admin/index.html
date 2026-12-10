@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookshelf UZ — Boshqaruv paneli</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="login" class="login hidden">
+  <div class="card">
+    <div class="logo">📚</div>
+    <h1>BOOKSHELF <span>UZ</span></h1>
+    <p>Boshqaruv paneli</p>
+    <input id="pw" type="password" placeholder="Parol" autocomplete="current-password">
+    <button id="loginBtn" class="btn">Kirish</button>
+    <div id="loginErr" class="err"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <aside>
+    <div class="brand">📚 BOOKSHELF <span>UZ</span></div>
+    <nav>
+      <a data-tab="dash" class="active">📊 Statistika</a>
+      <a data-tab="users">👥 Foydalanuvchilar</a>
+      <a data-tab="listings">📚 E'lonlar</a>
+      <a data-tab="contest">🏆 100 ta kitob</a>
+      <a data-tab="send">📣 Xabar yuborish</a>
+    </nav>
+    <button id="logout" class="btn ghost">Chiqish</button>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
